@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Fresh-Pool Due-Diligence Agent — CoinGecko Long Tail</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b0e14; color: #e6e9ef; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.5px; }
+  h2 { font-size: 20px; margin: 34px 0 12px; border-bottom: 1px solid #232838; padding-bottom: 8px; }
+  h3 { font-size: 15px; margin: 18px 0 8px; color: #9fb0c3; text-transform: uppercase; letter-spacing: .06em; }
+  p, li { font-size: 15px; color: #c3cad6; }
+  .sub { color: #8b93a5; font-size: 15px; margin-top: 8px; max-width: 760px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+  .WATCH { background: #123f2a; color: #4ade80; }
+  .CAUTION { background: #453a12; color: #facc15; }
+  .AVOID { background: #4a1620; color: #f87171; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
+  .kpi { background: #141926; border: 1px solid #232838; border-radius: 12px; padding: 14px 16px; }
+  .kpi .v { font-size: 26px; font-weight: 800; }
+  .kpi .l { font-size: 12.5px; color: #8b93a5; margin-top: 2px; }
+  .bar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; margin-top: 10px; font-size: 12px; font-weight: 700; }
+  .bar div { display: flex; align-items: center; justify-content: center; color: #08130c; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #1e2433; vertical-align: top; }
+  th { color: #8b93a5; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
+  .memo { font-size: 13.5px; color: #c3cad6; }
+  .flag { display: inline-block; background: #1c2333; border: 1px solid #2b3348; color: #aeb8cc; border-radius: 6px; padding: 1px 7px; font-size: 11.5px; margin: 1px 3px 1px 0; }
+  .loop { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .step { background: #141926; border: 1px solid #2b3348; border-radius: 10px; padding: 10px 12px; font-size: 13px; flex: 1; min-width: 140px; }
+  .step b { display: block; font-size: 13px; margin-bottom: 3px; }
+  .note { background: #101623; border: 1px solid #232838; border-radius: 10px; padding: 14px 16px; margin-top: 14px; font-size: 13.5px; color: #9aa3b5; }
+  .foot { margin-top: 36px; font-size: 12.5px; color: #6b7280; }
+  a { color: #7dd3fc; }
+  section { scroll-margin-top: 10px; }
+  @media (max-width: 700px) { .kpis { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 24px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="top">
+    <h1>Solana Fresh-Pool Due-Diligence Agent</h1>
+    <p class="sub">An autonomous agent that polls CoinGecko for brand-new Solana pools, screens each one against transparent rules, and writes a due-diligence memo — then re-checks every pool 20 minutes later and updates its verdict. Every number in every memo is traceable to CoinGecko API data.</p>
+    <p class="sub" id="runlog"></p>
+  </section>
+
+  <section id="kpis">
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section id="verdicts">
+    <h2>Verdict distribution</h2>
+    <div class="bar" id="verdictbar"></div>
+    <p class="sub" id="verdictnote"></p>
+  </section>
+
+  <section id="watch">
+    <h2>Top WATCH memos — pools that pass the screens</h2>
+    <div id="watchtable"></div>
+  </section>
+
+  <section id="avoid">
+    <h2>Top AVOID memos — pools that fail the screens</h2>
+    <div id="avoidtable"></div>
+  </section>
+
+  <section id="flags">
+    <h2>Red flags the agent found</h2>
+    <div id="flaglist"></div>
+    <h3>Round-to-round movement</h3>
+    <p id="movement"></p>
+    <h3>Market context (CoinGecko)</h3>
+    <p id="context"></p>
+  </section>
+
+  <section id="method">
+    <h2>How the agent works</h2>
+    <div class="loop">
+      <div class="step"><b>1 · Poll</b>Every 20 min the agent fetches CoinGecko <span class="mono">new_pools</span> (Solana) and re-checks pools it already knows.</div>
+      <div class="step"><b>2 · Screen</b>For each pool it pulls pool detail + 30 min of 1-minute OHLCV candles.</div>
+      <div class="step"><b>3 · Score</b>Transparent rules score reserve, price action, trade recency, buy/sell balance and volume.</div>
+      <div class="step"><b>4 · Memo</b>It writes a memo: verdict, score, red flags, evidence and a one-line narrative.</div>
+      <div class="step"><b>5 · Re-check</b>Next round it re-scores every pool and records whether the verdict improved or deteriorated.</div>
+    </div>
+    <div class="note"><b>Scoring rules (all inputs from the API).</b> Start at 60. Reserve ≥ $50k +20, ≥ $10k +15, ≥ $5k +10, &lt; $1k −20. 30-min price ≥ 0% +10, −25%…−50% −15, ≤ −50% −30. Last trade ≤ 5 min +5, &gt; 15 min −15. Sells &gt; 3× buys −10. 24h volume ≥ $10k +5, &lt; $100 −10. No OHLCV returned caps the score at CAUTION. Verdicts: ≥ 70 WATCH, 40–69 CAUTION, &lt; 40 AVOID.</div>
+    <div class="note"><b>How Solana is used.</b> Every pool the agent screens is an onchain Solana pool (CoinGecko network id <span class="mono">solana</span>). Token mint addresses are Solana addresses; each memo links to the pool on Solscan so a reader can verify the onchain state. No wallet, transaction or payment is involved — this agent researches and reports; it does not trade.</div>
+    <div class="note"><b>How CoinGecko API is used.</b> <span class="mono">onchain/networks/solana/new_pools</span> (discovery), <span class="mono">onchain/networks/solana/pools/{address}</span> (reserve, FDV, transactions), <span class="mono">onchain/.../pools/{address}/ohlcv/minute</span> (price action), <span class="mono">onchain/networks/solana/trending_pools</span> and <span class="mono">coins/solana/market_chart</span> (context). Data: CoinGecko API. Reproduce with <span class="mono">COINGECKO_API_KEY=... node scripts/agent.mjs</span> then <span class="mono">node scripts/summarize.mjs &amp;&amp; node scripts/build.mjs</span> — see README.</div>
+  </section>
+
+  <p class="foot">Data: CoinGecko API · Network: Solana · Built 2026-12-10 for the CoinGecko Long Tail hackathon, AI Agents track. Memos are research output, not investment advice. Figures are a snapshot of the sampling window; fresh pools change fast.</p>
+</div>
+<script>
+const DATA = __DATASET_JSON__;
+const S = DATA.summary;
+const $ = (id) => document.getElementById(id);
+const fmt$ = (v) => v == null ? "n/a" : "$" + Math.round(v).toLocaleString();
+const fmtPct = (v) => v == null ? "n/a" : (v >= 0 ? "+" : "") + v + "%";
+
+$("runlog").innerHTML = "Agent runs: <b>" + S.agent.rounds + "</b> rounds · pools seen: <b>" + S.agent.pools_seen + "</b> · memos written: <b>" + S.pools_screened + "</b> · generated " + new Date(S.generated_at).toLocaleString() + " (CST).";
+
+const kpis = [
+  [S.pools_screened, "pools screened"],
+  [S.verdicts.WATCH + " (" + S.verdict_pct.WATCH + "%)", "WATCH — pass the screens"],
+  [S.verdicts.AVOID + " (" + S.verdict_pct.AVOID + "%)", "AVOID — fail the screens"],
+  [S.reserve.below_1k + " (" + S.reserve.below_1k_pct + "%)", "pools with reserve under $1k"],
+  [S.price_action.down_50_pct_plus + " (" + S.price_action.down_50_pct_plus_pct + "%)", "down 50%+ in 30 min"],
+  [S.dead_pools.count + " (" + S.dead_pools.pct + "%)", "no trade for 15 min+ (likely dead)"],
+  [fmt$(S.reserve.median_usd), "median reserve"],
+  [S.pump_fun.count + " (" + S.pump_fun.pct + "%)", "from pump.fun"],
+];
+$("kpis").innerHTML = kpis.map(([v, l]) => '<div class="kpi"><div class="v">' + v + '</div><div class="l">' + l + '</div></div>').join("");
+
+const tot = S.pools_screened || 1;
+$("verdictbar").innerHTML =
+  '<div class="WATCH" style="flex:' + S.verdicts.WATCH + ';background:#22c55e">WATCH ' + S.verdicts.WATCH + '</div>' +
+  '<div class="CAUTION" style="flex:' + S.verdicts.CAUTION + ';background:#eab308">CAUTION ' + S.verdicts.CAUTION + '</div>' +
+  '<div class="AVOID" style="flex:' + S.verdicts.AVOID + ';background:#ef4444">AVOID ' + S.verdicts.AVOID + '</div>';
+$("verdictnote").textContent = "The agent's verdict is a screening opinion from live data, not a prediction. " + S.round_to_round.deteriorated + " pools deteriorated between rounds; " + S.round_to_round.improved + " improved.";
+
+function memoTable(list) {
+  if (!list.length) return "<p>No memos in this bucket.</p>";
+  let h = '<table><tr><th>Pool / token</th><th>Verdict</th><th>Score</th><th>Reserve</th><th>30m</th><th>Last trade</th><th>24h buys/sells</th><th>Flags &amp; memo</th></tr>';
+  for (const m of list) {
+    const e = m.evidence;
+    h += "<tr><td><b>" + esc(m.token_symbol) + "</b> <span class='mono'>" + esc(m.token_name) + "</span><br><span class='mono'>" + esc(m.pool_address.slice(0, 12)) + "…</span> <a href='https://solscan.io/account/" + esc(m.pool_address) + "' target='_blank'>Solscan ↗</a><br><span style='color:#8b93a5'>" + esc(m.dex) + "</span></td>" +
+      "<td><span class='pill " + m.verdict + "'>" + m.verdict + "</span></td>" +
+      "<td class='num'><b>" + m.score + "</b></td>" +
+      "<td class='num'>" + fmt$(e.reserve_usd) + "</td>" +
+      "<td class='num'>" + fmtPct(e.price_change_30m_pct) + "</td>" +
+      "<td class='num'>" + (e.last_trade_min_ago == null ? "n/a" : e.last_trade_min_ago + "m") + "</td>" +
+      "<td class='num'>" + e.buys_24h + " / " + e.sells_24h + "</td>" +
+      "<td><div>" + m.flags.map((f) => "<span class='flag'>" + esc(f) + "</span>").join("") + "</div><div class='memo'>" + esc(m.narrative) + "</div></td></tr>";
+  }
+  return h + "</table>";
+}
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+$("watchtable").innerHTML = memoTable(S.top_watch);
+$("avoidtable").innerHTML = memoTable(S.top_avoid);
+const flags = Object.entries(S.flag_counts).sort((a, b) => b[1] - a[1]);
+$("flaglist").innerHTML = flags.length
+  ? "<table><tr><th>Red flag</th><th>Pools</th></tr>" + flags.map(([f, c]) => "<tr><td>" + esc(f) + "</td><td class='num'><b>" + c + "</b> (" + Math.round(c / tot * 1000) / 10 + "%)</td></tr>").join("") + "</table>"
+  : "<p>No flags recorded.</p>";
+$("movement").textContent = "Between round 1 and round 2, " + S.round_to_round.deteriorated + " pools deteriorated to a worse verdict and " + S.round_to_round.improved + " improved — the agent re-scores every pool it has seen instead of trusting its first impression.";
+$("context").textContent = "SOL 30-day change: " + fmtPct(S.market_context.sol_30d_change_pct) + ". Trending Solana pools at sampling time: " + S.market_context.trending_pools_count + ". Total crypto market cap: " + (S.market_context.total_market_cap_usd ? "$" + Math.round(S.market_context.total_market_cap_usd / 1e9) + "B" : "n/a") + ".";
+</script>
+</body>
+</html>

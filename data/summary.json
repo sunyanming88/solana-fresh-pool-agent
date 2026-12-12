@@ -1,0 +1,1278 @@
+{
+  "generated_at": "2026-12-10T03:35:37.081Z",
+  "agent": {
+    "name": "Solana Fresh-Pool Due-Diligence Agent",
+    "rounds": 2,
+    "runs": [
+      {
+        "round": 1,
+        "started_at": "2026-12-10T03:11:26.304Z",
+        "finished_at": "2026-12-10T03:13:02.463Z",
+        "pools_screened": 70,
+        "memos_total": 70
+      },
+      {
+        "round": 2,
+        "started_at": "2026-12-10T03:33:56.081Z",
+        "finished_at": "2026-12-10T03:35:30.669Z",
+        "pools_screened": 90,
+        "memos_total": 90
+      }
+    ],
+    "pools_seen": 90
+  },
+  "pools_screened": 90,
+  "verdicts": {
+    "WATCH": 8,
+    "CAUTION": 53,
+    "AVOID": 29
+  },
+  "verdict_pct": {
+    "WATCH": 8.9,
+    "CAUTION": 58.9,
+    "AVOID": 32.2
+  },
+  "reserve": {
+    "median_usd": 1350,
+    "below_1k": 34,
+    "below_1k_pct": 37.8
+  },
+  "fdv": {
+    "median_usd": 1893
+  },
+  "price_action": {
+    "down_50_pct_plus": 1,
+    "down_50_pct_plus_pct": 1.1,
+    "down_25_pct_plus": 3,
+    "down_25_pct_plus_pct": 3.3
+  },
+  "dead_pools": {
+    "count": 44,
+    "pct": 48.9
+  },
+  "no_ohlcv": {
+    "count": 0,
+    "pct": 0
+  },
+  "pump_fun": {
+    "count": 16,
+    "pct": 17.8
+  },
+  "flag_counts": {
+    "minutes old": 20,
+    "thin reserve $1k-$5k": 53,
+    "almost no 24h volume": 38,
+    "no trade for 15m+ (likely dead)": 44,
+    "reserve under $1k": 34,
+    "down 25%+ in 30m": 2,
+    "down 50%+ in 30m": 1
+  },
+  "round_to_round": {
+    "deteriorated": 30,
+    "improved": 1
+  },
+  "market_context": {
+    "sol_30d_change_pct": -28.9,
+    "trending_pools_count": 20,
+    "total_market_cap_usd": 1798128735653.564
+  },
+  "top_watch": [
+    {
+      "pool_address": "4SSo4UHUBprLVSgQjJprEkMu4n6tUJzSuhBVF3H6pHaL",
+      "token_name": "QEPE / SOL",
+      "token_symbol": "QEPE",
+      "token_address": "AeyuNpj6QQ4kRHnt1PukNpw6JCkisLcraW9ZtvwLgum",
+      "dex": "pumpswap",
+      "pool_created_at": "2026-12-10T03:33:35Z",
+      "first_seen": "2026-12-10T03:35:17.431Z",
+      "last_checked": "2026-12-10T03:35:17.431Z",
+      "rounds_observed": 1,
+      "verdict": "WATCH",
+      "verdict_history": [
+        {
+          "round": 2,
+          "verdict": "WATCH",
+          "score": 90,
+          "at": "2026-12-10T03:35:17.431Z"
+        }
+      ],
+      "score": 90,
+      "flags": [
+        "minutes old"
+      ],
+      "evidence": {
+        "reserve_usd": 74160.4883,
+        "fdv_usd": 41101.57079,
+        "market_cap_usd": null,
+        "price_change_30m_pct": -2.8,
+        "max_drawdown_30m_pct": -2.8,
+        "last_trade_min_ago": 2.3,
+        "buys_24h": 223,
+        "sells_24h": 126,
+        "volume_24h_usd": 109811.225680116,
+        "pool_age_min": 1.7,
+        "ohlcv_points": 3
+      },
+      "narrative": "QEPE (pumpswap): reserve $74,160, 30m price -2.8%, last trade 2.3m ago, 24h 223 buys / 126 sells. Passes the screens: enough reserve, still trading, no red flags in the data."
+    },
+    {
+      "pool_address": "4ui6Pxmz9X7PuQuwj1hv3i3gJRiGBmhssyxrynAn1imM",
+      "token_name": "TWO / SOL",
+      "token_symbol": "TWO",
+      "token_address": "6RyYAaHd6enooGpqa8StVPWaGcMepDrtkm7f21btM72H",
+      "dex": "pumpswap",
+      "pool_created_at": "2026-12-10T03:33:27Z",
+      "first_seen": "2026-12-10T03:35:19.498Z",
+      "last_checked": "2026-12-10T03:35:19.498Z",
+      "rounds_observed": 1,
+      "verdict": "WATCH",
+      "verdict_history": [
+        {
+          "round": 2,
+          "verdict": "WATCH",
+          "score": 90,
+          "at": "2026-12-10T03:35:19.498Z"
+        }
+      ],
+      "score": 90,
+      "flags": [
+        "minutes old"
+      ],
+      "evidence": {
+        "reserve_usd": 26366.4943,
+        "fdv_usd": 13971.6480179433,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 0,
+        "max_drawdown_30m_pct": 0,
+        "last_trade_min_ago": 2.3,
+        "buys_24h": 80,
+        "sells_24h": 19,
+        "volume_24h_usd": 2559.0325838184,
+        "pool_age_min": 1.9,
+        "ohlcv_points": 2
+      },
+      "narrative": "TWO (pumpswap): reserve $26,366, 30m price +0%, last trade 2.3m ago, 24h 80 buys / 19 sells. Passes the screens: enough reserve, still trading, no red flags in the data."
+    },
+    {
+      "pool_address": "723p7y71dnbmJZ6hUtJwZXWtocFDBRs1YpeVWfahLN4d",
+      "token_name": "$CCOW / SOL",
+      "token_symbol": "$CCOW",
+      "token_address": "DS6QkjHcd2y4BNY7gK7jfcSZZG2Dgc8gZQJwgByxpump",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-10T03:33:26Z",
+      "first_seen": "2026-12-10T03:35:20.521Z",
+      "last_checked": "2026-12-10T03:35:20.521Z",
+      "rounds_observed": 1,
+      "verdict": "WATCH",
+      "verdict_history": [
+        {
+          "round": 2,
+          "verdict": "WATCH",
+          "score": 75,
+          "at": "2026-12-10T03:35:20.521Z"
+        }
+      ],
+      "score": 75,
+      "flags": [
+        "thin reserve $1k-$5k",
+        "minutes old"
+      ],
+      "evidence": {
+        "reserve_usd": 2667.8229,
+        "fdv_usd": 6758.202876,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 0,
+        "max_drawdown_30m_pct": 0,
+        "last_trade_min_ago": 2.3,
+        "buys_24h": 22,
+        "sells_24h": 16,
+        "volume_24h_usd": 284.5041290775,
+        "pool_age_min": 1.9,
+        "ohlcv_points": 2
+      },
+      "narrative": "$CCOW (pump-fun): reserve $2,668, 30m price +0%, last trade 2.3m ago, 24h 22 buys / 16 sells. Passes the screens: enough reserve, still trading, no red flags in the data."
+    },
+    {
+      "pool_address": "F8Zcxp85dXoGQSaePYo9g1p4d45PLK9za4SuxEsfEMQv",
+      "token_name": "APE / SOL",
+      "token_symbol": "APE",
+      "token_address": "8cjnni6T96SaS9GZuFr9ws97gasUJTNq9e7ds9kTpump",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-10T03:33:17Z",
+      "first_seen": "2026-12-10T03:35:23.571Z",
+      "last_checked": "2026-12-10T03:35:23.571Z",
+      "rounds_observed": 1,
+      "verdict": "WATCH",
+      "verdict_history": [
+        {
+          "round": 2,
+          "verdict": "WATCH",
+          "score": 75,
+          "at": "2026-12-10T03:35:23.571Z"
+        }
+      ],
+      "score": 75,
+      "flags": [
+        "thin reserve $1k-$5k",
+        "minutes old"
+      ],
+      "evidence": {
+        "reserve_usd": 1491.6848,
+        "fdv_usd": 1886.871969,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 0,
+        "max_drawdown_30m_pct": 0,
+        "last_trade_min_ago": 2.4,
+        "buys_24h": 42,
+        "sells_24h": 43,
+        "volume_24h_usd": 2704.2369599903,
+        "pool_age_min": 2.1,
+        "ohlcv_points": 2
+      },
+      "narrative": "APE (pump-fun): reserve $1,492, 30m price +0%, last trade 2.4m ago, 24h 42 buys / 43 sells. Passes the screens: enough reserve, still trading, no red flags in the data."
+    },
+    {
+      "pool_address": "AkKHXhugmkpAos17yesAQ9UWbdCCE4Z2USLAyFgDNQYg",
+      "token_name": "Hellooo / SOL",
+      "token_symbol": "Hellooo",
+      "token_address": "5tpm7MyC7ScP9CkGE4PFkXnMN7Fh3tyvy33YztKh34CM",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-10T03:33:14Z",
+      "first_seen": "2026-12-10T03:35:25.617Z",
+      "last_checked": "2026-12-10T03:35:25.618Z",
+      "rounds_observed": 1,
+      "verdict": "WATCH",
+      "verdict_history": [
+        {
+          "round": 2,
+          "verdict": "WATCH",
+          "score": 75,
+          "at": "2026-12-10T03:35:25.618Z"
+        }
+      ],
+      "score": 75,
+      "flags": [
+        "thin reserve $1k-$5k",
+        "minutes old"
+      ],
+      "evidence": {
+        "reserve_usd": 1387.6422,
+        "fdv_usd": 1750.781117,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 0,
+        "max_drawdown_30m_pct": 0,
+        "last_trade_min_ago": 2.4,
+        "buys_24h": 8,
+        "sells_24h": 9,
+        "volume_24h_usd": 1098.876584711,
+        "pool_age_min": 2.2,
+        "ohlcv_points": 2
+      },
+      "narrative": "Hellooo (pump-fun): reserve $1,388, 30m price +0%, last trade 2.4m ago, 24h 8 buys / 9 sells. Passes the screens: enough reserve, still trading, no red flags in the data."
+    },
+    {
+      "pool_address": "FnnjAuKZthqzCVTrzCXV7px2qPg14WwS2ZxkxVjYgoot",
+      "token_name": "mayhem / SOL",
+      "token_symbol": "mayhem",
+      "token_address": "42yUyDM9chscrmFB1SsSa9KhgR9N9MecfnoXqgSypump",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-10T03:33:14Z",
+      "first_seen": "2026-12-10T03:35:27.607Z",
+      "last_checked": "2026-12-10T03:35:27.608Z",
+      "rounds_observed": 1,
+      "verdict": "WATCH",
+      "verdict_history": [
+        {
+          "round": 2,
+          "verdict": "WATCH",
+          "score": 75,
+          "at": "2026-12-10T03:35:27.608Z"
+        }
+      ],
+      "score": 75,
+      "flags": [
+        "thin reserve $1k-$5k",
+        "minutes old"
+      ],
+      "evidence": {
+        "reserve_usd": 2653.9553,
+        "fdv_usd": 6573.887604,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 0,
+        "max_drawdown_30m_pct": -17.5,
+        "last_trade_min_ago": 2.4,
+        "buys_24h": 107,
+        "sells_24h": 34,
+        "volume_24h_usd": 5961.5305200415,
+        "pool_age_min": 2.2,
+        "ohlcv_points": 2
+      },
+      "narrative": "mayhem (pump-fun): reserve $2,654, 30m price +0%, last trade 2.4m ago, 24h 107 buys / 34 sells. Passes the screens: enough reserve, still trading, no red flags in the data."
+    },
+    {
+      "pool_address": "85BtPz7tgsbwAXdDdVYHPStDacstZ2h1cQ32k7db6YDg",
+      "token_name": "GARY / WEN",
+      "token_symbol": "GARY",
+      "token_address": "27bEcv8yr8whDzTtLXth1fV6Q29SExjaJE5vjApDpump",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-10T03:33:11Z",
+      "first_seen": "2026-12-10T03:35:28.637Z",
+      "last_checked": "2026-12-10T03:35:28.637Z",
+      "rounds_observed": 1,
+      "verdict": "WATCH",
+      "verdict_history": [
+        {
+          "round": 2,
+          "verdict": "WATCH",
+          "score": 75,
+          "at": "2026-12-10T03:35:28.637Z"
+        }
+      ],
+      "score": 75,
+      "flags": [
+        "thin reserve $1k-$5k",
+        "minutes old"
+      ],
+      "evidence": {
+        "reserve_usd": 3244.4856,
+        "fdv_usd": 4181.770232,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 0,
+        "max_drawdown_30m_pct": -8.5,
+        "last_trade_min_ago": 2.5,
+        "buys_24h": 53,
+        "sells_24h": 64,
+        "volume_24h_usd": 6580.1834314238,
+        "pool_age_min": 2.3,
+        "ohlcv_points": 2
+      },
+      "narrative": "GARY (pump-fun): reserve $3,244, 30m price +0%, last trade 2.5m ago, 24h 53 buys / 64 sells. Passes the screens: enough reserve, still trading, no red flags in the data."
+    },
+    {
+      "pool_address": "He2hTsY72St1CX5Q5dFgexxQYzdfmMbHwq6kzYRDf2d8",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:09:07Z",
+      "first_seen": "2026-12-10T03:12:26.806Z",
+      "last_checked": "2026-12-10T03:34:10.374Z",
+      "rounds_observed": 2,
+      "verdict": "WATCH",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "WATCH",
+          "score": 70,
+          "at": "2026-12-10T03:12:26.806Z"
+        },
+        {
+          "round": 2,
+          "verdict": "WATCH",
+          "score": 70,
+          "at": "2026-12-10T03:34:10.374Z"
+        }
+      ],
+      "score": 70,
+      "flags": [],
+      "evidence": {
+        "reserve_usd": 7052.395,
+        "fdv_usd": 18270.524326,
+        "market_cap_usd": null,
+        "price_change_30m_pct": null,
+        "max_drawdown_30m_pct": null,
+        "last_trade_min_ago": null,
+        "buys_24h": 65,
+        "sells_24h": 63,
+        "volume_24h_usd": 315.1634644473,
+        "pool_age_min": 25,
+        "ohlcv_points": 1
+      },
+      "narrative": "? (?): reserve $7,052, 24h 65 buys / 63 sells. Passes the screens: enough reserve, still trading, no red flags in the data."
+    }
+  ],
+  "top_avoid": [
+    {
+      "pool_address": "36D8zQ2n6SgGxDknu5ebLbjMwJTcpdG67cELNFNw3XSY",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:09:50Z",
+      "first_seen": "2026-12-10T03:11:52.222Z",
+      "last_checked": "2026-12-10T03:34:13.409Z",
+      "rounds_observed": 2,
+      "verdict": "AVOID",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "CAUTION",
+          "score": 65,
+          "at": "2026-12-10T03:11:52.222Z"
+        },
+        {
+          "round": 2,
+          "verdict": "AVOID",
+          "score": 35,
+          "at": "2026-12-10T03:34:13.409Z"
+        }
+      ],
+      "score": 35,
+      "flags": [
+        "thin reserve $1k-$5k",
+        "down 25%+ in 30m",
+        "no trade for 15m+ (likely dead)"
+      ],
+      "evidence": {
+        "reserve_usd": 2043.9275,
+        "fdv_usd": 98374.00304,
+        "market_cap_usd": null,
+        "price_change_30m_pct": -37.8,
+        "max_drawdown_30m_pct": -39.9,
+        "last_trade_min_ago": 25.2,
+        "buys_24h": 529,
+        "sells_24h": 513,
+        "volume_24h_usd": 15409.5805565187,
+        "pool_age_min": 24.4,
+        "ohlcv_points": 26
+      },
+      "narrative": "? (?): reserve $2,044, 30m price -37.8%, last trade 25.2m ago, 24h 529 buys / 513 sells. Fails the screens: thin reserve $1k-$5k; down 25%+ in 30m; no trade for 15m+ (likely dead)."
+    },
+    {
+      "pool_address": "GLpkg471bXFw8LmzLiJvfBC7ZoM9NdMLtJs5X65VdBRD",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:10:03Z",
+      "first_seen": "2026-12-10T03:11:44.383Z",
+      "last_checked": "2026-12-10T03:34:25.691Z",
+      "rounds_observed": 2,
+      "verdict": "AVOID",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "CAUTION",
+          "score": 55,
+          "at": "2026-12-10T03:11:44.383Z"
+        },
+        {
+          "round": 2,
+          "verdict": "AVOID",
+          "score": 35,
+          "at": "2026-12-10T03:34:25.691Z"
+        }
+      ],
+      "score": 35,
+      "flags": [
+        "reserve under $1k",
+        "no trade for 15m+ (likely dead)"
+      ],
+      "evidence": {
+        "reserve_usd": 28.6748,
+        "fdv_usd": 162.97570256,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 0,
+        "max_drawdown_30m_pct": 0,
+        "last_trade_min_ago": 24.4,
+        "buys_24h": 90,
+        "sells_24h": 81,
+        "volume_24h_usd": 492.5111802486,
+        "pool_age_min": 24.4,
+        "ohlcv_points": 2
+      },
+      "narrative": "? (?): reserve $29, 30m price +0%, last trade 24.4m ago, 24h 90 buys / 81 sells. Fails the screens: reserve under $1k; no trade for 15m+ (likely dead)."
+    },
+    {
+      "pool_address": "5KNmhLvyD9XuG9fAEcS6P8rsQYxMcQvUEbkzgH8rPqgW",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:09:46Z",
+      "first_seen": "2026-12-10T03:11:57.331Z",
+      "last_checked": "2026-12-10T03:34:26.680Z",
+      "rounds_observed": 2,
+      "verdict": "AVOID",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "CAUTION",
+          "score": 55,
+          "at": "2026-12-10T03:11:57.331Z"
+        },
+        {
+          "round": 2,
+          "verdict": "AVOID",
+          "score": 35,
+          "at": "2026-12-10T03:34:26.680Z"
+        }
+      ],
+      "score": 35,
+      "flags": [
+        "reserve under $1k",
+        "no trade for 15m+ (likely dead)"
+      ],
+      "evidence": {
+        "reserve_usd": 291.343,
+        "fdv_usd": 707.011733,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 0,
+        "max_drawdown_30m_pct": 0,
+        "last_trade_min_ago": 25.4,
+        "buys_24h": 28,
+        "sells_24h": 26,
+        "volume_24h_usd": 195.4488090664,
+        "pool_age_min": 24.7,
+        "ohlcv_points": 2
+      },
+      "narrative": "? (?): reserve $291, 30m price +0%, last trade 25.4m ago, 24h 28 buys / 26 sells. Fails the screens: reserve under $1k; no trade for 15m+ (likely dead)."
+    },
+    {
+      "pool_address": "7PHviEd8j37dnr2y3DcpQVYDmoZ5sP4kfwhze1oQVf64",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:09:41Z",
+      "first_seen": "2026-12-10T03:12:03.807Z",
+      "last_checked": "2026-12-10T03:34:27.669Z",
+      "rounds_observed": 2,
+      "verdict": "AVOID",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "CAUTION",
+          "score": 55,
+          "at": "2026-12-10T03:12:03.807Z"
+        },
+        {
+          "round": 2,
+          "verdict": "AVOID",
+          "score": 35,
+          "at": "2026-12-10T03:34:27.669Z"
+        }
+      ],
+      "score": 35,
+      "flags": [
+        "reserve under $1k",
+        "no trade for 15m+ (likely dead)"
+      ],
+      "evidence": {
+        "reserve_usd": 0,
+        "fdv_usd": 238.8882472,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 2588.1,
+        "max_drawdown_30m_pct": 0,
+        "last_trade_min_ago": 25.4,
+        "buys_24h": 157,
+        "sells_24h": 142,
+        "volume_24h_usd": 653.1638151242,
+        "pool_age_min": 24.8,
+        "ohlcv_points": 3
+      },
+      "narrative": "? (?): reserve $0, 30m price +2588.1%, last trade 25.4m ago, 24h 157 buys / 142 sells. Fails the screens: reserve under $1k; no trade for 15m+ (likely dead)."
+    },
+    {
+      "pool_address": "BQZK7JTHMycm1JcCygPn64oRcbCniEj6detsbn6maQDw",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:09:30Z",
+      "first_seen": "2026-12-10T03:12:15.275Z",
+      "last_checked": "2026-12-10T03:34:28.652Z",
+      "rounds_observed": 2,
+      "verdict": "AVOID",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "CAUTION",
+          "score": 55,
+          "at": "2026-12-10T03:12:15.275Z"
+        },
+        {
+          "round": 2,
+          "verdict": "AVOID",
+          "score": 35,
+          "at": "2026-12-10T03:34:28.653Z"
+        }
+      ],
+      "score": 35,
+      "flags": [
+        "reserve under $1k",
+        "no trade for 15m+ (likely dead)"
+      ],
+      "evidence": {
+        "reserve_usd": 51.3847,
+        "fdv_usd": 166.66611356,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 0,
+        "max_drawdown_30m_pct": 0,
+        "last_trade_min_ago": 25.5,
+        "buys_24h": 66,
+        "sells_24h": 58,
+        "volume_24h_usd": 129.7353037282,
+        "pool_age_min": 25,
+        "ohlcv_points": 2
+      },
+      "narrative": "? (?): reserve $51, 30m price +0%, last trade 25.5m ago, 24h 66 buys / 58 sells. Fails the screens: reserve under $1k; no trade for 15m+ (likely dead)."
+    },
+    {
+      "pool_address": "7stdNb57tKtp7AxUR4c7zVVMajWJQeW2Q2YVZLRPqKhs",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:09:23Z",
+      "first_seen": "2026-12-10T03:12:17.819Z",
+      "last_checked": "2026-12-10T03:34:29.637Z",
+      "rounds_observed": 2,
+      "verdict": "AVOID",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "CAUTION",
+          "score": 55,
+          "at": "2026-12-10T03:12:17.819Z"
+        },
+        {
+          "round": 2,
+          "verdict": "AVOID",
+          "score": 35,
+          "at": "2026-12-10T03:34:29.637Z"
+        }
+      ],
+      "score": 35,
+      "flags": [
+        "reserve under $1k",
+        "no trade for 15m+ (likely dead)"
+      ],
+      "evidence": {
+        "reserve_usd": 13.5329,
+        "fdv_usd": 30.81514524,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 0,
+        "max_drawdown_30m_pct": 0,
+        "last_trade_min_ago": 25.5,
+        "buys_24h": 48,
+        "sells_24h": 50,
+        "volume_24h_usd": 139.5889292321,
+        "pool_age_min": 25.1,
+        "ohlcv_points": 2
+      },
+      "narrative": "? (?): reserve $14, 30m price +0%, last trade 25.5m ago, 24h 48 buys / 50 sells. Fails the screens: reserve under $1k; no trade for 15m+ (likely dead)."
+    },
+    {
+      "pool_address": "BTSxMLJ9iu6bfAQJyghbWHFchLBVX9i6kPVqixy1U8jT",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:09:13Z",
+      "first_seen": "2026-12-10T03:12:23.011Z",
+      "last_checked": "2026-12-10T03:34:30.644Z",
+      "rounds_observed": 2,
+      "verdict": "AVOID",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "CAUTION",
+          "score": 55,
+          "at": "2026-12-10T03:12:23.011Z"
+        },
+        {
+          "round": 2,
+          "verdict": "AVOID",
+          "score": 35,
+          "at": "2026-12-10T03:34:30.644Z"
+        }
+      ],
+      "score": 35,
+      "flags": [
+        "reserve under $1k",
+        "no trade for 15m+ (likely dead)"
+      ],
+      "evidence": {
+        "reserve_usd": 113.6287,
+        "fdv_usd": 267.032083,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 0,
+        "max_drawdown_30m_pct": 0,
+        "last_trade_min_ago": 25.5,
+        "buys_24h": 32,
+        "sells_24h": 25,
+        "volume_24h_usd": 326.9575555995,
+        "pool_age_min": 25.3,
+        "ohlcv_points": 2
+      },
+      "narrative": "? (?): reserve $114, 30m price +0%, last trade 25.5m ago, 24h 32 buys / 25 sells. Fails the screens: reserve under $1k; no trade for 15m+ (likely dead)."
+    },
+    {
+      "pool_address": "5KavJFyqzwXQ7TLxaR1kd8wb4tmatA1pwqN6qxZYEzZf",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:09:08Z",
+      "first_seen": "2026-12-10T03:12:25.565Z",
+      "last_checked": "2026-12-10T03:34:31.642Z",
+      "rounds_observed": 2,
+      "verdict": "AVOID",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "CAUTION",
+          "score": 55,
+          "at": "2026-12-10T03:12:25.565Z"
+        },
+        {
+          "round": 2,
+          "verdict": "AVOID",
+          "score": 35,
+          "at": "2026-12-10T03:34:31.642Z"
+        }
+      ],
+      "score": 35,
+      "flags": [
+        "reserve under $1k",
+        "no trade for 15m+ (likely dead)"
+      ],
+      "evidence": {
+        "reserve_usd": 540.7902,
+        "fdv_usd": 1475.5017688,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 0,
+        "max_drawdown_30m_pct": -43.9,
+        "last_trade_min_ago": 25.5,
+        "buys_24h": 38,
+        "sells_24h": 39,
+        "volume_24h_usd": 350.289411164,
+        "pool_age_min": 25.4,
+        "ohlcv_points": 2
+      },
+      "narrative": "? (?): reserve $541, 30m price +0%, last trade 25.5m ago, 24h 38 buys / 39 sells. Fails the screens: reserve under $1k; no trade for 15m+ (likely dead)."
+    },
+    {
+      "pool_address": "6QmkGHo7DoRXDWqweF4TcSMd6Cc2RMKhgW4BWBpCkGsa",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:09:02Z",
+      "first_seen": "2026-12-10T03:12:28.057Z",
+      "last_checked": "2026-12-10T03:34:32.619Z",
+      "rounds_observed": 2,
+      "verdict": "AVOID",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "CAUTION",
+          "score": 55,
+          "at": "2026-12-10T03:12:28.057Z"
+        },
+        {
+          "round": 2,
+          "verdict": "AVOID",
+          "score": 35,
+          "at": "2026-12-10T03:34:32.619Z"
+        }
+      ],
+      "score": 35,
+      "flags": [
+        "reserve under $1k",
+        "no trade for 15m+ (likely dead)"
+      ],
+      "evidence": {
+        "reserve_usd": 412.3254,
+        "fdv_usd": 1165.143078,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 0,
+        "max_drawdown_30m_pct": 0,
+        "last_trade_min_ago": 25.5,
+        "buys_24h": 42,
+        "sells_24h": 34,
+        "volume_24h_usd": 1326.1529544369,
+        "pool_age_min": 25.5,
+        "ohlcv_points": 2
+      },
+      "narrative": "? (?): reserve $412, 30m price +0%, last trade 25.5m ago, 24h 42 buys / 34 sells. Fails the screens: reserve under $1k; no trade for 15m+ (likely dead)."
+    },
+    {
+      "pool_address": "2uGSfmJ7RxtM24PS3raQQuU3CyqyFcS891JQjHzCsRv3",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:08:49Z",
+      "first_seen": "2026-12-10T03:12:37.117Z",
+      "last_checked": "2026-12-10T03:34:33.611Z",
+      "rounds_observed": 2,
+      "verdict": "AVOID",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "CAUTION",
+          "score": 55,
+          "at": "2026-12-10T03:12:37.118Z"
+        },
+        {
+          "round": 2,
+          "verdict": "AVOID",
+          "score": 35,
+          "at": "2026-12-10T03:34:33.611Z"
+        }
+      ],
+      "score": 35,
+      "flags": [
+        "reserve under $1k",
+        "no trade for 15m+ (likely dead)"
+      ],
+      "evidence": {
+        "reserve_usd": 590.7188,
+        "fdv_usd": 2145.46565,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 0,
+        "max_drawdown_30m_pct": 0,
+        "last_trade_min_ago": 26.5,
+        "buys_24h": 16,
+        "sells_24h": 22,
+        "volume_24h_usd": 163.1162268462,
+        "pool_age_min": 25.7,
+        "ohlcv_points": 2
+      },
+      "narrative": "? (?): reserve $591, 30m price +0%, last trade 26.5m ago, 24h 16 buys / 22 sells. Fails the screens: reserve under $1k; no trade for 15m+ (likely dead)."
+    }
+  ],
+  "top_caution": [
+    {
+      "pool_address": "8fhvbywckE2UhST5gJpqcp1Vzk3B86AuYFwiFbodTRXQ",
+      "token_name": "GETPAID / SOL",
+      "token_symbol": "GETPAID",
+      "token_address": "7rTnckFFC6U6sHxnrJuDPHsxbt36dH4HtAhCAQ3xpump",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-10T03:33:31Z",
+      "first_seen": "2026-12-10T03:35:18.444Z",
+      "last_checked": "2026-12-10T03:35:18.444Z",
+      "rounds_observed": 1,
+      "verdict": "CAUTION",
+      "verdict_history": [
+        {
+          "round": 2,
+          "verdict": "CAUTION",
+          "score": 65,
+          "at": "2026-12-10T03:35:18.444Z"
+        }
+      ],
+      "score": 65,
+      "flags": [
+        "thin reserve $1k-$5k",
+        "almost no 24h volume",
+        "minutes old"
+      ],
+      "evidence": {
+        "reserve_usd": 2050.8743,
+        "fdv_usd": 5199.127454,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 0,
+        "max_drawdown_30m_pct": 0,
+        "last_trade_min_ago": 2.3,
+        "buys_24h": 12,
+        "sells_24h": 10,
+        "volume_24h_usd": 86.2447786767,
+        "pool_age_min": 1.8,
+        "ohlcv_points": 2
+      },
+      "narrative": "GETPAID (pump-fun): reserve $2,051, 30m price +0%, last trade 2.3m ago, 24h 12 buys / 10 sells. Mixed signals: thin reserve $1k-$5k; almost no 24h volume; minutes old."
+    },
+    {
+      "pool_address": "5uuTvxck21XR9Q4U7pTGo43UQjpzX3ZoDr5HUozGJaSN",
+      "token_name": "[invalid] / SOL",
+      "token_symbol": "[invalid]",
+      "token_address": "e5PhJR9sZifKxpdPHG4fwAZiPbGfVeG9g6UsVjQpump",
+      "dex": "pump-fun",
+      "pool_created_at": "2026-12-10T03:33:17Z",
+      "first_seen": "2026-12-10T03:35:24.578Z",
+      "last_checked": "2026-12-10T03:35:24.578Z",
+      "rounds_observed": 1,
+      "verdict": "CAUTION",
+      "verdict_history": [
+        {
+          "round": 2,
+          "verdict": "CAUTION",
+          "score": 65,
+          "at": "2026-12-10T03:35:24.578Z"
+        }
+      ],
+      "score": 65,
+      "flags": [
+        "thin reserve $1k-$5k",
+        "almost no 24h volume",
+        "minutes old"
+      ],
+      "evidence": {
+        "reserve_usd": 1366.1471,
+        "fdv_usd": 1722.941771,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 0,
+        "max_drawdown_30m_pct": 0,
+        "last_trade_min_ago": 2.4,
+        "buys_24h": 1,
+        "sells_24h": 1,
+        "volume_24h_usd": 30.5620629448,
+        "pool_age_min": 2.1,
+        "ohlcv_points": 2
+      },
+      "narrative": "[invalid] (pump-fun): reserve $1,366, 30m price +0%, last trade 2.4m ago, 24h 1 buys / 1 sells. Mixed signals: thin reserve $1k-$5k; almost no 24h volume; minutes old."
+    },
+    {
+      "pool_address": "GwgYbvYkfqhXSLR6puR9uuTwxyshBrJGwZzWEkM3GCUP",
+      "token_name": "SHRINCS / SOL",
+      "token_symbol": "SHRINCS",
+      "token_address": "4r4ohWwRwi4hnb69BbKuE3yH7P63RtVCywA6CrARpump",
+      "dex": "meteora",
+      "pool_created_at": "2026-12-10T03:33:14Z",
+      "first_seen": "2026-12-10T03:35:26.619Z",
+      "last_checked": "2026-12-10T03:35:26.619Z",
+      "rounds_observed": 1,
+      "verdict": "CAUTION",
+      "verdict_history": [
+        {
+          "round": 2,
+          "verdict": "CAUTION",
+          "score": 65,
+          "at": "2026-12-10T03:35:26.619Z"
+        }
+      ],
+      "score": 65,
+      "flags": [
+        "thin reserve $1k-$5k",
+        "minutes old"
+      ],
+      "evidence": {
+        "reserve_usd": 1207.4876,
+        "fdv_usd": 288722.6083,
+        "market_cap_usd": null,
+        "price_change_30m_pct": -1.2,
+        "max_drawdown_30m_pct": -1.2,
+        "last_trade_min_ago": 2.4,
+        "buys_24h": 17,
+        "sells_24h": 20,
+        "volume_24h_usd": 776.5923249072,
+        "pool_age_min": 2.2,
+        "ohlcv_points": 3
+      },
+      "narrative": "SHRINCS (meteora): reserve $1,207, 30m price -1.2%, last trade 2.4m ago, 24h 17 buys / 20 sells. Mixed signals: thin reserve $1k-$5k; minutes old."
+    },
+    {
+      "pool_address": "BYp9HCKkatpumMpZpvSi2TRehnkfUgczVYz8d3WZ1URa",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:08:40Z",
+      "first_seen": "2026-12-10T03:12:44.872Z",
+      "last_checked": "2026-12-10T03:33:58.968Z",
+      "rounds_observed": 2,
+      "verdict": "CAUTION",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "WATCH",
+          "score": 90,
+          "at": "2026-12-10T03:12:44.872Z"
+        },
+        {
+          "round": 2,
+          "verdict": "CAUTION",
+          "score": 60,
+          "at": "2026-12-10T03:33:58.968Z"
+        }
+      ],
+      "score": 60,
+      "flags": [
+        "thin reserve $1k-$5k",
+        "no trade for 15m+ (likely dead)"
+      ],
+      "evidence": {
+        "reserve_usd": 3214.2236,
+        "fdv_usd": 3714.1909386701,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 666.4,
+        "max_drawdown_30m_pct": -42.7,
+        "last_trade_min_ago": 26,
+        "buys_24h": 1660,
+        "sells_24h": 1673,
+        "volume_24h_usd": 92031.2311260956,
+        "pool_age_min": 25.3,
+        "ohlcv_points": 25
+      },
+      "narrative": "? (?): reserve $3,214, 30m price +666.4%, last trade 26m ago, 24h 1660 buys / 1673 sells. Mixed signals: thin reserve $1k-$5k; no trade for 15m+ (likely dead)."
+    },
+    {
+      "pool_address": "H5zsWbwYUhqEK85KnKQVxx9SRkEP1r9gQ4uHAfCp4VZx",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:08:49Z",
+      "first_seen": "2026-12-10T03:12:35.766Z",
+      "last_checked": "2026-12-10T03:34:00.096Z",
+      "rounds_observed": 2,
+      "verdict": "CAUTION",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "WATCH",
+          "score": 85,
+          "at": "2026-12-10T03:12:35.766Z"
+        },
+        {
+          "round": 2,
+          "verdict": "CAUTION",
+          "score": 60,
+          "at": "2026-12-10T03:34:00.096Z"
+        }
+      ],
+      "score": 60,
+      "flags": [
+        "thin reserve $1k-$5k",
+        "no trade for 15m+ (likely dead)"
+      ],
+      "evidence": {
+        "reserve_usd": 1272.1544,
+        "fdv_usd": 1203.17667972,
+        "market_cap_usd": null,
+        "price_change_30m_pct": 2330.4,
+        "max_drawdown_30m_pct": -41.7,
+        "last_trade_min_ago": 26,
+        "buys_24h": 3602,
+        "sells_24h": 6241,
+        "volume_24h_usd": 16861.9191308994,
+        "pool_age_min": 25.2,
+        "ohlcv_points": 18
+      },
+      "narrative": "? (?): reserve $1,272, 30m price +2330.4%, last trade 26m ago, 24h 3602 buys / 6241 sells. Mixed signals: thin reserve $1k-$5k; no trade for 15m+ (likely dead)."
+    },
+    {
+      "pool_address": "79pAewFiPvVdZje8Ba8kRBHd92xFbHE3KzW2352reeuR",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:09:39Z",
+      "first_seen": "2026-12-10T03:12:05.056Z",
+      "last_checked": "2026-12-10T03:34:21.612Z",
+      "rounds_observed": 2,
+      "verdict": "CAUTION",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "CAUTION",
+          "score": 60,
+          "at": "2026-12-10T03:12:05.056Z"
+        },
+        {
+          "round": 2,
+          "verdict": "CAUTION",
+          "score": 60,
+          "at": "2026-12-10T03:34:21.612Z"
+        }
+      ],
+      "score": 60,
+      "flags": [
+        "thin reserve $1k-$5k"
+      ],
+      "evidence": {
+        "reserve_usd": 1063.8995,
+        "fdv_usd": 2674.892156,
+        "market_cap_usd": null,
+        "price_change_30m_pct": null,
+        "max_drawdown_30m_pct": null,
+        "last_trade_min_ago": null,
+        "buys_24h": 5,
+        "sells_24h": 7,
+        "volume_24h_usd": 115.2666857555,
+        "pool_age_min": 24.7,
+        "ohlcv_points": 1
+      },
+      "narrative": "? (?): reserve $1,064, 24h 5 buys / 7 sells. Mixed signals: thin reserve $1k-$5k."
+    },
+    {
+      "pool_address": "D9w7GMWH6mqdpzAtwWgm6WY7bva4sjqZHeoBJjxmaJTm",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:09:15Z",
+      "first_seen": "2026-12-10T03:12:21.755Z",
+      "last_checked": "2026-12-10T03:34:22.664Z",
+      "rounds_observed": 2,
+      "verdict": "CAUTION",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "CAUTION",
+          "score": 60,
+          "at": "2026-12-10T03:12:21.755Z"
+        },
+        {
+          "round": 2,
+          "verdict": "CAUTION",
+          "score": 60,
+          "at": "2026-12-10T03:34:22.664Z"
+        }
+      ],
+      "score": 60,
+      "flags": [
+        "thin reserve $1k-$5k"
+      ],
+      "evidence": {
+        "reserve_usd": 1035.5428,
+        "fdv_usd": 2637.429148,
+        "market_cap_usd": null,
+        "price_change_30m_pct": null,
+        "max_drawdown_30m_pct": null,
+        "last_trade_min_ago": null,
+        "buys_24h": 7,
+        "sells_24h": 5,
+        "volume_24h_usd": 107.850254594,
+        "pool_age_min": 25.1,
+        "ohlcv_points": 1
+      },
+      "narrative": "? (?): reserve $1,036, 24h 7 buys / 5 sells. Mixed signals: thin reserve $1k-$5k."
+    },
+    {
+      "pool_address": "AP249ZSdNxzohLYs2FFZWN7d7cEcui9revRZfgoqXTGW",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:09:01Z",
+      "first_seen": "2026-12-10T03:12:29.305Z",
+      "last_checked": "2026-12-10T03:34:23.661Z",
+      "rounds_observed": 2,
+      "verdict": "CAUTION",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "CAUTION",
+          "score": 60,
+          "at": "2026-12-10T03:12:29.305Z"
+        },
+        {
+          "round": 2,
+          "verdict": "CAUTION",
+          "score": 60,
+          "at": "2026-12-10T03:34:23.661Z"
+        }
+      ],
+      "score": 60,
+      "flags": [
+        "thin reserve $1k-$5k"
+      ],
+      "evidence": {
+        "reserve_usd": 2486.4088,
+        "fdv_usd": 3136.995817,
+        "market_cap_usd": null,
+        "price_change_30m_pct": null,
+        "max_drawdown_30m_pct": null,
+        "last_trade_min_ago": null,
+        "buys_24h": 1,
+        "sells_24h": 1,
+        "volume_24h_usd": 118.2530775597,
+        "pool_age_min": 25.4,
+        "ohlcv_points": 1
+      },
+      "narrative": "? (?): reserve $2,486, 24h 1 buys / 1 sells. Mixed signals: thin reserve $1k-$5k."
+    },
+    {
+      "pool_address": "BQXLbmZ117iq6cmQMdPyWjpUsN9MHZGTXveZPFeNRgwT",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:08:36Z",
+      "first_seen": "2026-12-10T03:12:49.950Z",
+      "last_checked": "2026-12-10T03:34:24.664Z",
+      "rounds_observed": 2,
+      "verdict": "CAUTION",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "CAUTION",
+          "score": 60,
+          "at": "2026-12-10T03:12:49.950Z"
+        },
+        {
+          "round": 2,
+          "verdict": "CAUTION",
+          "score": 60,
+          "at": "2026-12-10T03:34:24.664Z"
+        }
+      ],
+      "score": 60,
+      "flags": [
+        "thin reserve $1k-$5k"
+      ],
+      "evidence": {
+        "reserve_usd": 1506.8269,
+        "fdv_usd": 1762.139947,
+        "market_cap_usd": null,
+        "price_change_30m_pct": null,
+        "max_drawdown_30m_pct": null,
+        "last_trade_min_ago": null,
+        "buys_24h": 6,
+        "sells_24h": 5,
+        "volume_24h_usd": 675.0436398995,
+        "pool_age_min": 25.8,
+        "ohlcv_points": 1
+      },
+      "narrative": "? (?): reserve $1,507, 24h 6 buys / 5 sells. Mixed signals: thin reserve $1k-$5k."
+    },
+    {
+      "pool_address": "4upu9wpt6cnHDUrzcYytYHdQTMCS7gbvh2E5obgWSbVj",
+      "token_name": "",
+      "token_symbol": "?",
+      "token_address": "",
+      "dex": "?",
+      "pool_created_at": "2026-12-10T03:10:02Z",
+      "first_seen": "2026-12-10T03:11:45.676Z",
+      "last_checked": "2026-12-10T03:34:59.581Z",
+      "rounds_observed": 2,
+      "verdict": "CAUTION",
+      "verdict_history": [
+        {
+          "round": 1,
+          "verdict": "CAUTION",
+          "score": 40,
+          "at": "2026-12-10T03:11:45.676Z"
+        },
+        {
+          "round": 2,
+          "verdict": "CAUTION",
+          "score": 60,
+          "at": "2026-12-10T03:34:59.581Z"
+        }
+      ],
+      "score": 60,
+      "flags": [
+        "thin reserve $1k-$5k"
+      ],
+      "evidence": {
+        "reserve_usd": 1457.0157,
+        "fdv_usd": 4060.617464,
+        "market_cap_usd": null,
+        "price_change_30m_pct": null,
+        "max_drawdown_30m_pct": null,
+        "last_trade_min_ago": null,
+        "buys_24h": 42,
+        "sells_24h": 25,
+        "volume_24h_usd": 1714.3206744879,
+        "pool_age_min": 24.9,
+        "ohlcv_points": 1
+      },
+      "narrative": "? (?): reserve $1,457, 24h 42 buys / 25 sells. Mixed signals: thin reserve $1k-$5k."
+    }
+  ]
+}
